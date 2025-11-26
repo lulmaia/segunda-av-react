@@ -15,7 +15,6 @@ export default function HomeScreen({ navigation, route }) {
     const initializeAndLoadCourses = async () => {
         try {
             setError(null);
-            await coursesService.initializeFirebaseData();
             await loadCourses();
         } catch (error) {
             setError('Falha na conexão com o servidor. Verifique sua internet.');

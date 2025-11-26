@@ -18,7 +18,6 @@ src/
 ├── config/
 │   └── FirebaseConfig.js   # Configuração do Firebase
 ├── data/
-│   ├── courses.js          # Exportação do serviço
 │   └── coursesService.js   # Serviços do Firebase
 ├── navigation/
 │   └── StackNavigator.js   # Configuração da navegação
@@ -63,7 +62,7 @@ const loadCourses = async () => {
 ```
 
 **O que faz:**
-Esta tela conecta-se ao Firebase Firestore para buscar os cursos dinamicamente. Usa três estados: courses para armazenar os dados, loading para mostrar indicador de carregamento e error para tratar falhas de conexão. Quando carrega, tenta inicializar dados no Firebase (se vazio) e depois busca todos os cursos. Se houver erro de conexão, mostra uma tela específica com mensagem de erro e botão "TENTAR NOVAMENTE". Se conectar mas não houver cursos, mostra mensagem apropriada. Quando há cursos, renderiza uma FlatList com cards interativos que navegam para detalhes.
+Esta tela conecta-se ao Firebase Firestore para buscar os cursos dinamicamente. Usa três estados: courses para armazenar os dados, loading para mostrar indicador de carregamento e error para tratar falhas de conexão. Quando carrega, busca todos os cursos diretamente do Firebase. Se houver erro de conexão, mostra uma tela específica com mensagem de erro e botão "TENTAR NOVAMENTE". Se conectar mas não houver cursos, mostra mensagem apropriada. Quando há cursos, renderiza uma FlatList com cards interativos que navegam para detalhes.
 
 ### 3. **Detalhes do Curso (DetailsScreen.js)**
 ```javascript
@@ -137,20 +136,15 @@ export const coursesService = {
             id: doc.id,
             ...doc.data()
         }));
-    },
-
-    async addCourse(course) {
-        const docRef = await addDoc(collection(db, 'courses'), course);
-        return docRef.id;
     }
 };
 ```
 
-**Cursos Iniciais (Auto-populados):**
-- Sobrevivência Básica
-- Tecnologia Vault-Tec
-- Combate e Defesa
-- Medicina de Campo
+**Dados do Firebase:**
+- Conecta diretamente ao Firestore
+- Busca cursos em tempo real
+- Sem dados mockados ou fallback local
+- Estrutura simplificada com apenas 1 função essencial
 
 ## 🧩 Conceitos React Native Utilizados
 
@@ -240,6 +234,7 @@ cd atividade-navigation
 2. **Configure Firebase**
    - Crie um projeto no [Firebase Console](https://console.firebase.google.com/)
    - Ative o Firestore Database
+   - Adicione cursos manualmente no Firestore ou importe dados
    - Copie as configurações para o arquivo `.env`:
 
 ```env
@@ -275,7 +270,7 @@ npm start
 2. **Explore os Cursos**
    - Aguarde carregamento dos dados do Firebase
    - Se houver erro de conexão, toque em "TENTAR NOVAMENTE"
-   - Veja lista de programas carregados dinamicamente
+   - Veja lista de programas do seu banco de dados
    - Toque em um curso para ver detalhes
 
 3. **Visualize Detalhes**
@@ -291,7 +286,7 @@ npm start
 
 - **Sem Internet**: Mostra "Erro de Conexão" com botão retry
 - **Firebase Indisponível**: Mensagem específica de erro
-- **Dados Vazios**: Auto-popula com cursos iniciais
+- **Dados Vazios**: Mostra mensagem "Nenhum programa cadastrado"
 - **Falha Geral**: Opção de recarregar dados
 
 ## 🔗 Dependências Principais
